@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <h3> Lista de afazeres</h3>
+
+    <div class="input-area">
+      <input 
+        v-model="novaNota" 
+        placeholder="Digite uma nota" 
+        @keyup.enter="adicionarNota"
+      >
+      <button @click="adicionarNota">Adicionar</button>
+    </div>
+
+    <ul>
+      <li v-for="(nota, i) in notas" :key="i">
+        <span>{{ nota }}</span>
+        <button class="remover" @click="removerNota(i)">❌</button>
+      </li>
+    </ul>
+  </div>
+
+  <script src="https://unpkg.com/vue@3"></script>
+  <script>
+  Vue.createApp({
+    data() {
+      return {
+        novaNota: '',
+        notas: []
+      }
+    },
+    methods: {
+      adicionarNota() {
+        if (this.novaNota.trim()) {
+          this.notas.push(this.novaNota.trim())
+          this.novaNota = ''
+        }
+      },
+      removerNota(i) {
+        this.notas.splice(i, 1)
+      }
+    }
+  }).mount('#app')
+  </script>
+</body>
+</html>
